@@ -32,3 +32,23 @@ axis(1, at = seq(0, 700000000, by = 100000000),
 curve(dnorm(x, mean(movies$Total_Gross),
             sd(movies$Total_Gross)),
       add = TRUE, col = "blue", lwd = 2)
+
+par(mar = c(5, 7, 4, 4))
+
+plot(movies$Theaters, movies$Total_Gross,
+     main = "Total Gross Revenue and Number of Theatres",
+     xlab = "Number of Theatres",
+     ylab = "",
+     pch = 19,
+     yaxt = "n")
+
+axis(2,
+     at = seq(0, 700000000, by = 100000000),
+     labels = paste0("$", seq(0, 700, 100), "M"),
+     las = 1)
+mtext("Total Gross Revenue ($)", side = 2, line = 5)
+
+abline(lm(Total_Gross ~ Theaters, data = movies),
+       col = "red", lwd = 2)
+
+cor.test(movies$Theaters,movies$Total_Gross,method = "spearman",exact = FALSE)
