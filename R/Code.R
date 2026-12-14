@@ -51,4 +51,6 @@ mtext("Total Gross Revenue ($)", side = 2, line = 5)
 abline(lm(Total_Gross ~ Theaters, data = movies),
        col = "red", lwd = 2)
 
-cor.test(movies$Theaters,movies$Total_Gross,method = "spearman",exact = FALSE)
+spearman_test <- cor.test(movies$Theaters,
+    movies$Total_Gross,method = "spearman",exact = FALSE)
+spearman_test
