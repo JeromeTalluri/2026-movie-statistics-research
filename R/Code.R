@@ -1,8 +1,11 @@
+## Loading required library
 library(readr)
 library(tidyverse)
+
+##importing data
 movies <- read_csv("data/Top_200_Movies_Dataset_2023(Cleaned).csv", na = c("", "'-", "-"))
 
-print(head(movies,5))
+head(movies,5)
 
 dim(movies)
 
@@ -10,7 +13,7 @@ colnames(movies)
 
 summary(movies)
 
-
+## Cleaning
 colSums(is.na(movies))
 
 movies$Theaters <- parse_number(as.character(movies$Theaters))
@@ -19,6 +22,8 @@ movies$Total_Gross <- parse_number(as.character(movies$`Total Gross`))
 movies_gross <- movies[complete.cases(movies[, c("Theaters", "Total_Gross")]), ]
 
 dim(movies_gross)
+
+##Generating Histogram
 
 hist(movies$Total_Gross,
      probability = TRUE,
@@ -34,6 +39,8 @@ curve(dnorm(x, mean(movies$Total_Gross),
       add = TRUE, col = "blue", lwd = 2)
 
 par(mar = c(5, 7, 4, 4))
+
+##Generating Scatter plot of gross revenue and number of theatres
 
 plot(movies$Theaters, movies$Total_Gross,
      main = "Total Gross Revenue and Number of Theatres",
